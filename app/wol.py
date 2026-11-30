@@ -1,4 +1,4 @@
-from flask import Flask, request, render_template, redirect, url_for, jsonify, session, flash
+from flask import Flask, request, render_template, redirect, url_for, jsonify, session, flash, send_from_directory
 from flask_login import LoginManager, UserMixin, login_user, logout_user, login_required
 from flask_sqlalchemy import SQLAlchemy
 from authlib.integrations.flask_client import OAuth
@@ -30,6 +30,49 @@ computer_filename = 'db/computers.txt'
 
 app = Flask(__name__, static_folder='templates')
 app.secret_key = os.urandom(24)
+
+# ---- User customisation (no image rebuild needed) ----
+# Everything lives in the already mounted db volume: ./appdata/db/custom/
+#   custom.css   - your CSS overrides (background image, colours, buttons...)
+#   <anything>   - images you reference from custom.css, e.g. background.jpg
+custom_dir = os.environ.get('CUSTOM_DIR', '/app/db/custom')
+default_custom_css = """/* GPTWOL custom styles - edit this file, then refresh the page (Ctrl+F5).
+   No restart needed.
+   
+/* Выбери одну тему, остальные закомментируй */
+/* @import url('glass.css'); */
+
+
+
+/*   1) Put your image next to this file (e.g. background.jpg)
+   2) Uncomment the rule below and set the file name
+      (a full URL also works: url('https://example.com/bg.jpg')) */
+
+body::before {
+  /* background-image: var(--wol-overlay), url('background.jpg'), var(--wol-bg-fallback); */
+}
+
+/* Optional tweaks */
+:root {
+  /* --wol-overlay: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.55)); */  /* darkening over the image */
+  /* --wol-blur: 14px; */                         /* blur behind tiles */
+  /* --wol-radius: 12px; */                       /* tile corner radius */
+  /* --wol-tile-bg: rgba(255,255,255,.07); */     /* tile transparency */
+}
+"""
+try:
+  os.makedirs(custom_dir, exist_ok=True)
+  custom_css_path = os.path.join(custom_dir, 'custom.css')
+  if not os.path.exists(custom_css_path):
+    with open(custom_css_path, 'w') as f:
+      f.write(default_custom_css)
+except OSError as e:
+  logger.warning(f'Could not prepare custom dir {custom_dir}: {e}')
+
+@app.route('/custom/<path:filename>')
+def custom_file(filename):
+  # public on purpose: the login page uses the same background
+  return send_from_directory(custom_dir, filename)
 enable_login = os.environ.get('ENABLE_LOGIN', 'false').strip().lower() == 'true'
 
 db_path = '/app/db/computers.db'
