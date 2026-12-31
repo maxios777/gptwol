@@ -523,9 +523,9 @@ html[data-bs-theme] .card-footer .btn-danger {
   --wol-win-line: rgba(255, 255, 255, 0.22);
 }
 [data-bs-theme="light"] {
-  --wol-win-bg: rgba(255, 255, 255, 0.28);
-  --wol-field-bg: rgba(255, 255, 255, 0.55);
-  --wol-win-line: rgba(0, 0, 0, 0.18);
+  --wol-win-bg: rgba(255, 255, 255, 0.45);
+  --wol-field-bg: rgba(255, 255, 255, 0.60);
+  --wol-win-line: rgba(255, 255, 255, 0.75);
 }
 
 html body .modal-content,
@@ -538,7 +538,12 @@ html body .card:not(.computer-card .card) {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 16px 48px rgba(0, 0, 0, 0.4);
   color: var(--wol-text);
 }
-.modal-backdrop { --bs-backdrop-opacity: 0.35; }
+html body .modal-backdrop {
+  --bs-backdrop-bg: transparent;
+  --bs-backdrop-opacity: 1;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
 .modal-header, .modal-footer, .card:not(.computer-card .card) .card-footer {
   background: transparent;
   border-color: var(--wol-win-line);
@@ -605,3 +610,8 @@ html body .modal-footer .btn-danger {
 html body .modal-footer .btn:hover,
 html body .card:not(.computer-card .card) .btn:hover { filter: brightness(1.2); }
 html body .modal-content .btn:focus-visible { outline: 2px solid var(--wol-ctl-line); outline-offset: 2px; }
+
+html[data-bs-theme="light"] body .modal-content {
+  -webkit-backdrop-filter: blur(22px) saturate(130%) brightness(1.25);
+  backdrop-filter: blur(22px) saturate(130%) brightness(1.25);
+}
