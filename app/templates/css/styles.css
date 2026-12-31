@@ -250,9 +250,6 @@ body::before {
   border-radius: var(--wol-radius);
 }
 
-[data-bs-theme="light"] .modal-content {
-  background: rgba(255, 255, 255, 0.85);
-}
 
 .modal-header,
 .modal-footer {
@@ -526,7 +523,7 @@ html[data-bs-theme] .card-footer .btn-danger {
   --wol-win-line: rgba(255, 255, 255, 0.22);
 }
 [data-bs-theme="light"] {
-  --wol-win-bg: rgba(255, 255, 255, 0.55);
+  --wol-win-bg: rgba(255, 255, 255, 0.28);
   --wol-field-bg: rgba(255, 255, 255, 0.55);
   --wol-win-line: rgba(0, 0, 0, 0.18);
 }
