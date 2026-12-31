@@ -1,3 +1,4 @@
+import shutil
 from flask import Flask, request, render_template, redirect, url_for, jsonify, session, flash, send_from_directory
 from flask_login import LoginManager, UserMixin, login_user, logout_user, login_required
 from flask_sqlalchemy import SQLAlchemy
@@ -39,8 +40,8 @@ custom_dir = os.environ.get('CUSTOM_DIR', '/app/db/custom')
 default_custom_css = """/* GPTWOL custom styles - edit this file, then refresh the page (Ctrl+F5).
    No restart needed.
    
-/* Выбери одну тему, остальные закомментируй */
-/* @import url('glass.css'); */
+/* Скин "glass" (файл glass.css лежит рядом). Чтобы отключить, закомментируй строку. */
+@import url('glass.css');
 
 
 
@@ -66,6 +67,12 @@ try:
   if not os.path.exists(custom_css_path):
     with open(custom_css_path, 'w') as f:
       f.write(default_custom_css)
+  # copy bundled skins, never overwrite the user's own edits
+  skins_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'skins')
+  for skin in os.listdir(skins_dir):
+    target = os.path.join(custom_dir, skin)
+    if not os.path.exists(target):
+      shutil.copyfile(os.path.join(skins_dir, skin), target)
 except OSError as e:
   logger.warning(f'Could not prepare custom dir {custom_dir}: {e}')
 

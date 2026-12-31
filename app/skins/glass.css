@@ -1,0 +1,133 @@
+/* ==========================================================
+   Скин "glass": прозрачное стекло, красное свечение по краю
+   у включённого устройства.
+
+   Работает поверх существующего styles.css, ничего в нём
+   менять не нужно.
+
+   Подключение: положи файл рядом с custom.css и добавь в
+   custom.css САМОЙ ПЕРВОЙ строкой (выше любых правил):
+       @import url('glass.css');
+   Чтобы вернуть прежний вид, закомментируй эту строку.
+   ========================================================== */
+
+/* ---------- Add / About / переключатель / сортировка / поиск ----------
+   В styles.css эти элементы уже берут вид из этих переменных,
+   поэтому здесь достаточно их значений. */
+:root {
+  --wol-ctl-fill: rgba(255, 255, 255, 0.18);
+  --wol-ctl-fill-hover: rgba(255, 255, 255, 0.28);
+  --wol-ctl-line: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- Кнопка питания ----------
+   btn-success = устройство выключено, btn-danger = включено.
+   Селекторы длиннее, чем в styles.css, поэтому побеждают его
+   правила даже с !important. */
+
+/* общее для обоих состояний */
+html:root .computer-card .btn.status-power.btn-success,
+html:root .computer-card .btn.status-power.btn-danger {
+  border-radius: 50% !important;
+  border-style: solid !important;
+  border-width: 2px !important;
+  background-color: transparent !important;
+  background-origin: border-box !important;   /* без засвета по контуру */
+  background-repeat: no-repeat !important;
+  -webkit-backdrop-filter: none !important;   /* карточка уже размывает фон */
+  backdrop-filter: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease,
+              background 0.3s ease, transform 0.15s ease !important;
+}
+
+/* ВЫКЛЮЧЕНО (тёмная тема) */
+html:root .computer-card .btn.status-power.btn-success {
+  color: rgba(255, 255, 255, 0.85) !important;
+  background: radial-gradient(circle at 50% 30%,
+              rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03) 70%) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.18),
+    inset 0 -5px 8px rgba(0, 0, 0, 0.25),
+    0 3px 10px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* ВКЛЮЧЕНО (тёмная тема) */
+html:root .computer-card .btn.status-power.btn-danger {
+  color: #ffffff !important;
+  background: radial-gradient(circle at 50% 35%,
+              rgba(255, 255, 255, 0.10) 0%,
+              rgba(255, 60, 60, 0.06) 55%,
+              rgba(255, 50, 50, 0.30) 100%) !important;
+  border-color: rgba(255, 70, 70, 0.95) !important;
+  box-shadow:
+    0 0 6px 1px rgba(255, 40, 40, 0.9),
+    0 0 18px 4px rgba(255, 30, 30, 0.55),
+    inset 0 0 12px 2px rgba(255, 50, 50, 0.65),
+    inset 0 -8px 12px rgba(255, 140, 140, 0.35) !important;
+}
+
+/* иконка наследует цвет кнопки */
+html:root .computer-card .btn.status-power .fa-power-off {
+  color: inherit !important;
+}
+html:root .computer-card .btn.status-power.btn-danger .fa-power-off {
+  filter: drop-shadow(0 0 4px rgba(255, 60, 60, 0.9));
+}
+
+/* hover только для мыши - на телефоне не залипает */
+@media (hover: hover) {
+  html:root .computer-card .btn.status-power.btn-success:hover,
+  html:root .computer-card .btn.status-power.btn-danger:hover {
+    transform: scale(1.07);
+  }
+  html:root .computer-card .btn.status-power.btn-success:hover {
+    background: radial-gradient(circle at 50% 30%,
+                rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.06) 70%) !important;
+  }
+}
+
+html:root .computer-card .btn.status-power:active {
+  transform: scale(0.95) !important;
+}
+
+html:root .computer-card .btn.status-power:focus-visible {
+  outline: 2px solid var(--wol-ctl-line);
+  outline-offset: 3px;
+}
+
+/* ---------- СВЕТЛАЯ ТЕМА ----------
+   Прозрачнее, без смещённых теней (иначе под кнопкой тёмное
+   пятно), иконка темнее. Приоритет выше, чем у серого правила
+   светлой темы в styles.css. */
+html:root[data-bs-theme="light"] .computer-card .btn.status-power.btn-success {
+  color: rgba(35, 38, 45, 0.80) !important;
+  background: radial-gradient(circle at 50% 30%,
+              rgba(255, 255, 255, 0.40), rgba(255, 255, 255, 0.06) 70%) !important;
+  border-color: rgba(255, 255, 255, 0.75) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.10),
+    inset 0 2px 5px rgba(255, 255, 255, 0.55),
+    0 0 8px rgba(0, 0, 0, 0.10) !important;
+}
+
+html:root[data-bs-theme="light"] .computer-card .btn.status-power.btn-danger {
+  color: #b01212 !important;
+  background: radial-gradient(circle at 50% 35%,
+              rgba(255, 255, 255, 0.25) 0%,
+              rgba(255, 60, 60, 0.05) 55%,
+              rgba(255, 50, 50, 0.22) 100%) !important;
+}
+
+html:root[data-bs-theme="light"] .computer-card .btn.status-power.btn-danger .fa-power-off {
+  filter: none;
+}
+
+@media (hover: hover) {
+  html:root[data-bs-theme="light"] .computer-card .btn.status-power.btn-success:hover {
+    background: radial-gradient(circle at 50% 30%,
+                rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.14) 70%) !important;
+  }
+}
